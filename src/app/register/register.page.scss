@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  height: 100%;
+  background: #f6f5f2;
+}
+
+ion-content {
+  --background: #f6f5f2;
+  --overflow: hidden;
+}

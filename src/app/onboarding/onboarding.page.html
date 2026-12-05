@@ -1,0 +1,255 @@
+<ion-content [fullscreen]="true" [scrollY]="false">
+  <div class="onboarding">
+    <div
+      #track
+      class="track"
+      role="group"
+      aria-roledescription="carousel"
+      aria-label="WasaaChat introduction"
+      (scroll)="onScroll($event)"
+    >
+      @for (slide of slides; track slide.id; let i = $index) {
+      <article class="slide" [attr.aria-hidden]="activeIndex() !== i">
+        <div class="art">
+          <div class="scene" [class]="'scene scene-' + slide.visual" role="img" [attr.aria-label]="slide.alt">
+            <span class="orb orb-blue"></span>
+            <span class="orb orb-mint"></span>
+            <span class="orb orb-sun"></span>
+            <span class="orb orb-rose"></span>
+
+            @switch (slide.visual) { @case ('connect') {
+            <div class="chat-card chat-left">
+              <span class="avatar avatar-warm">A</span>
+              <span class="chat-meta">
+                <span class="chat-name">Amina</span>
+                <span class="chat-line">Hey! Lunch today?</span>
+              </span>
+            </div>
+
+            <div class="chat-card chat-right">
+              <span class="chat-line">Sent you KES 850</span>
+              <span class="chat-tick">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="m5 12 4.5 4.5L19 7"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+
+            <div class="wallet-chip">
+              <span class="wallet-chip-label">Wallet</span>
+              <strong>KES 8,420</strong>
+            </div>
+
+            <span class="float-tile tile-chat">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M20 11.5a7.5 7.5 0 0 1-10.9 6.7L4 20l1.8-5.1A7.5 7.5 0 1 1 20 11.5Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+
+            <span class="float-tile tile-send">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 19V5m0 0-6 6m6-6 6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            } @case ('transfer') {
+            <div class="thread">
+              <div class="thread-head">
+                <span class="avatar avatar-warm">A</span>
+                <span class="thread-person">
+                  <strong>Amina</strong>
+                  <small>online</small>
+                </span>
+                <span class="thread-online"></span>
+              </div>
+
+              <p class="msg msg-in">Hey, can you send 1,250 for lunch?</p>
+              <p class="msg msg-out">Sending now</p>
+
+              <div class="pay-slip">
+                <span class="pay-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 19V5m0 0-6 6m6-6 6 6"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span class="pay-copy">
+                  <small>Sent to Amina</small>
+                  <strong>KES 1,250</strong>
+                </span>
+                <span class="pay-status">Completed</span>
+              </div>
+            </div>
+
+            <span class="float-tile tile-secure">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="5" y="10" width="14" height="10" rx="3" stroke="currentColor" stroke-width="2" />
+                <path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </span>
+
+            <span class="float-pill">In chat</span>
+            } @case ('split') {
+            <div class="group-card">
+              <div class="group-top">
+                <span class="avatar-stack">
+                  <span class="avatar avatar-warm">A</span>
+                  <span class="avatar avatar-cool">N</span>
+                  <span class="avatar avatar-mint">J</span>
+                </span>
+                <span class="paid-pill">Paid</span>
+              </div>
+
+              <h2>Lunch with friends</h2>
+              <strong class="group-amount">KES 850</strong>
+
+              <div class="split-line">
+                <span>
+                  <small>Split between</small>
+                  <strong>3 people</strong>
+                </span>
+                <span class="split-each">KES 283 each</span>
+              </div>
+
+              <div class="settled">
+                <span class="settled-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="m5 12 4.5 4.5L19 7"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                You're all settled
+              </div>
+            </div>
+
+            <div class="request-chip">
+              <small>Requested</small>
+              <strong>KES 283</strong>
+            </div>
+            } @case ('wallet') {
+            <div class="wallet-card">
+              <div class="wallet-top">
+                <span>WasaaChat</span>
+                <span class="wallet-mark">W</span>
+              </div>
+
+              <div class="wallet-body">
+                <small>Wallet balance</small>
+                <strong class="wallet-balance">KES 8,420</strong>
+                <span class="wallet-available">Available to spend</span>
+              </div>
+
+              <div class="wallet-foot">
+                <span>•••• 420</span>
+                <span>Everyday</span>
+              </div>
+            </div>
+
+            <div class="received-card">
+              <span class="received-icon">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 5v14m0 0 6-6m-6 6-6-6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <span class="received-copy">
+                <small>Payment received</small>
+                <strong>+ KES 2,000</strong>
+              </span>
+              <span class="received-check">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="m5 12 4.5 4.5L19 7"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+
+            <span class="float-tile tile-shop">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 8h12l1 12H5L6 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M9 8a3 3 0 0 1 6 0" stroke="currentColor" stroke-width="2" />
+              </svg>
+            </span>
+
+            <span class="float-tile tile-ticket">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4 8a2 2 0 0 0 0 8v4h16v-4a2 2 0 0 1 0-8V4H4v4Z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            } }
+          </div>
+        </div>
+
+        <div class="copy">
+          <p class="eyebrow">{{ slide.eyebrow }}</p>
+          <h1>{{ slide.title }}</h1>
+          <p class="body">{{ slide.body }}</p>
+        </div>
+      </article>
+      }
+    </div>
+
+    <footer class="controls">
+      <div class="dots" role="tablist" aria-label="Choose an introduction slide">
+        @for (slide of slides; track slide.id; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          [class.active]="activeIndex() === i"
+          [attr.aria-selected]="activeIndex() === i"
+          [attr.aria-label]="'Go to slide ' + (i + 1)"
+          (click)="goTo(i)"
+        ></button>
+        }
+      </div>
+
+      @if (isLast()) {
+      <button class="primary" type="button" (click)="start()">Get Started</button>
+      <a class="secondary" routerLink="/login">Sign in</a>
+      } @else {
+      <button class="primary" type="button" (click)="next()">Continue</button>
+      }
+    </footer>
+  </div>
+</ion-content>

@@ -1,0 +1,130 @@
+<ion-content [fullscreen]="true" [scrollY]="false">
+  <div class="auth-page" appPageEnter>
+    <header class="auth-header" data-enter>
+      <button class="auth-back" type="button" aria-label="Back to sign in" (click)="back()">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M15 5 8 12l7 7"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+      <h1 class="auth-title">Create account</h1>
+      <span aria-hidden="true"></span>
+    </header>
+
+    <main class="auth-main">
+      <span class="auth-step" data-enter>Step 1 of 2</span>
+
+      <h2 class="auth-heading" data-enter>Create your<br /><em>account</em></h2>
+      <p class="auth-lead" data-enter>
+        Chat, pay, and connect from one place. We'll text you a code to verify your number.
+      </p>
+
+      <div class="auth-fields" data-enter>
+        <div class="auth-field">
+          <input
+            class="auth-input"
+            type="text"
+            autocomplete="name"
+            aria-label="Full name"
+            placeholder="Full name"
+            [value]="name()"
+            (input)="onNameInput($event)"
+          />
+        </div>
+
+        <div class="auth-field">
+          <div class="auth-country">
+            <span class="auth-flag" aria-hidden="true">{{ country().flag }}</span>
+            <select
+              class="auth-country-select"
+              aria-label="Country code"
+              [value]="country().code"
+              (change)="onCountryChange($event)"
+            >
+              @for (item of countries; track item.code) {
+              <option [value]="item.code">{{ item.code }}</option>
+              }
+            </select>
+            <svg class="auth-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="m6 9 6 6 6-6"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <span class="auth-divider" aria-hidden="true"></span>
+
+          <input
+            class="auth-input"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            aria-label="Phone number"
+            placeholder="712 345 678"
+            [value]="phone()"
+            (input)="onPhoneInput($event)"
+          />
+
+          @if (phone()) {
+          <button class="auth-clear" type="button" aria-label="Clear phone number" (click)="clearPhone()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </button>
+          }
+        </div>
+      </div>
+
+      <div class="auth-terms" data-enter>
+        <input id="register-terms" type="checkbox" [checked]="agreed()" (change)="onAgree($event)" />
+        <label class="auth-check" for="register-terms" aria-label="Agree to the terms">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="m5 12 4.5 4.5L19 7"
+              stroke="#fff"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </label>
+        <span>
+          I agree to the
+          <button class="auth-inline-link" type="button" (click)="showLegal($event, 'Terms of Use')">
+            Terms of Use
+          </button>
+          and
+          <button class="auth-inline-link" type="button" (click)="showLegal($event, 'Privacy Policy')">
+            Privacy Policy</button
+          >.
+        </span>
+      </div>
+      <p class="auth-note" data-enter>WasaaChat has no tolerance for objectionable content or abusive users.</p>
+
+      <p class="auth-switch" data-enter>Already have an account? <a routerLink="/login">Sign in</a></p>
+    </main>
+
+    <footer class="auth-footer" data-enter>
+      <button class="auth-primary" type="button" [disabled]="!canSubmit()" (click)="submit()">Send Code</button>
+      <p class="auth-rates">SMS delivery may take a moment. Standard messaging rates may apply.</p>
+    </footer>
+  </div>
+
+  <ion-toast
+    cssClass="wa-toast"
+    position="bottom"
+    [duration]="3200"
+    [isOpen]="toastOpen()"
+    [message]="toastMessage()"
+    (didDismiss)="toastOpen.set(false)"
+  ></ion-toast>
+</ion-content>
